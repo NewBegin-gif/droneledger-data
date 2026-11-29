@@ -1,8 +1,8 @@
 # DroneLedger — source-traced drone incident dossiers
 
-Snapshot 2026-11-28: 703 published dossiers (179 editor-reviewed, 524 automatic).
+Snapshot 2026-11-29: 717 published dossiers (182 editor-reviewed, 535 automatic).
 Archive: https://droneincidents.com · methodology: https://droneincidents.com/methodology/
-Release: 20261128T053826586524-afc0ef; generated: 2026-11-28T05:36:25+00:00. Package SHA-256 hashes: MANIFEST.json.
+Release: 20261129T061615123987-6ccc13; generated: 2026-11-29T06:16:09+00:00. Package SHA-256 hashes: MANIFEST.json.
 
 ## Unit, coverage and language
 One row is a dossier, not one drone, sortie, attack, casualty or independently verified event.
@@ -46,12 +46,72 @@ positions. Country codes on sea dossiers must not be treated as proof of territo
 - incidents.json: release envelope and dossiers with sources, claims, timeline and available history.
 - DATA_DICTIONARY.md: all current CSV/JSON fields, nested evidence and reference indices.
 - CITATION.cff: project author and snapshot version; no unreserved future DOI is invented.
-- MANIFEST.json: source release/generated timestamp and hashes of the four data/document files above
-  plus CITATION.cff. CSV/JSON are read from one resolved immutable release directory.
+- MANIFEST.json: source release/generated timestamp and SHA-256 hashes of the bundled files.
+  CSV/JSON are read from one resolved immutable release directory.
+- overnight-drone-waves.csv and waves.json: one row per attributed figure, with the literal quote and source. Qualifiers and `not stated` are retained.
+
 
 For reproducibility cite the exact version DOI shown on Zenodo, snapshot date, release and file hash;
 use the concept DOI only to refer to the series. Never substitute the previous version's DOI for
 this snapshot. The supplied concept DOI is 10.5281/zenodo.23345422; check it on Zenodo before citing.
+
+## Reproduce a dossier correction
+
+[NewBegin-gif/droneledger-data](https://github.com/NewBegin-gif/droneledger-data)
+contains versioned snapshots with a package manifest.
+[droneincidents/dataset](https://github.com/droneincidents/dataset) mirrors the
+current public exports. Pin the Git commit you use. Each checkout has its own source
+release and file hashes.
+
+Run from the root of either checkout with Python 3 and curl. This checks the snapshot
+against its manifest, or the mirror against the checked-out commit and its release marker.
+The join matches the published dossier revision (including its public history) to the
+recorded correction by ID and revision.
+
+```sh
+curl -fsSL https://droneincidents.com/api/v1/corrections.json -o corrections.json &&
+python3 - <<'PYTHON'
+import hashlib
+import json
+import subprocess
+from pathlib import Path
+
+if Path("MANIFEST.json").is_file():
+    manifest = json.loads(Path("MANIFEST.json").read_bytes())
+    raw = Path("incidents.json").read_bytes()
+    if hashlib.sha256(raw).hexdigest() != manifest["sha256"]["incidents.json"]:
+        raise SystemExit("Snapshot SHA-256 mismatch")
+    release = manifest["release"]
+else:
+    def git(*args):
+        return subprocess.check_output(["git", *args], text=True).strip()
+
+    path = "data/incidents.json"
+    raw = Path(path).read_bytes()
+    actual = subprocess.check_output(["git", "hash-object", "--stdin"], input=raw).decode().strip()
+    if actual != git("rev-parse", "HEAD:" + path):
+        raise SystemExit("Mirror Git blob hash mismatch")
+    release = json.loads(git("show", "HEAD:data/STATUS.json"))["sourceRelease"]
+
+data = json.loads(raw)
+if data["release"] != release:
+    raise SystemExit("Source release mismatch")
+
+dossier_id, revision = "seoul-airports-drone-response-2022-12-26", 4
+dossier = next(d for d in data["incidents"] if d["id"] == dossier_id)
+if revision != dossier["revision"] and not any(h["revision"] == revision for h in dossier["history"]):
+    raise SystemExit("Choose a checkout with this published revision")
+
+entries = json.loads(Path("corrections.json").read_bytes())["entries"]
+match, = [row for row in entries
+          if (row["objectId"], row["revision"], row["objectType"], row["kind"])
+          == (dossier["id"], revision, "incident", "correction")]
+print(match["correctionId"])
+PYTHON
+```
+
+Expected: `DL-C-seoul-airports-drone-response-2022-12-26-r4`.
+[Read the correction](https://droneincidents.com/track-record/#DL-C-seoul-airports-drone-response-2022-12-26-r4).
 
 ## Licence
 Dossier data: CC BY 4.0; attribution: DroneLedger (droneincidents.com).
