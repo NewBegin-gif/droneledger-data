@@ -9,7 +9,7 @@
    "night_end": "2026-11-29",
    "night_start": "2026-11-28",
    "party": "Russian Defence Ministry",
-   "revision": 1,
+   "revision": 2,
    "source_publisher": "Interfax",
    "source_url": "https://www.interfax.ru/russia/1132074",
    "target_country": "RU"
@@ -22,7 +22,7 @@
    "night_end": "2026-11-29",
    "night_start": "2026-11-28",
    "party": "Sergei Sobyanin",
-   "revision": 1,
+   "revision": 2,
    "source_publisher": "Meduza",
    "source_url": "https://meduza.io/news/2026/11/29/ukraina-atakovali-zavod-tolyattikauchuk-utverzhdayut-telegram-kanaly-nad-rossiyskimi-regionami-sbili-bolee-tysyachi-bespilotnikov",
    "target_country": "RU"
@@ -35,7 +35,7 @@
    "night_end": "2026-11-28",
    "night_start": "2026-11-27",
    "party": "Russian Defence Ministry",
-   "revision": 3,
+   "revision": 6,
    "source_publisher": "Reuters",
    "source_url": "https://www.deccanherald.com/world/russia-says-it-downed-1246-ukrainian-drones-overnight-4234350",
    "target_country": "RU"
@@ -48,7 +48,7 @@
    "night_end": "2026-11-28",
    "night_start": "2026-11-27",
    "party": "Sergei Sobyanin",
-   "revision": 3,
+   "revision": 6,
    "source_publisher": "NOS",
    "source_url": "https://nos.nl/artikel/2641366-rusland-claimt-neerhalen-meer-dan-1200-oekraiense-drones-deel-bij-moskou",
    "target_country": "RU"
@@ -61,7 +61,7 @@
    "night_end": "2026-11-28",
    "night_start": "2026-11-27",
    "party": "Sergei Sobyanin",
-   "revision": 3,
+   "revision": 6,
    "source_publisher": "Reuters",
    "source_url": "https://www.deccanherald.com/world/russia-says-it-downed-1246-ukrainian-drones-overnight-4234350",
    "target_country": "RU"
@@ -74,7 +74,7 @@
    "night_end": "2026-11-28",
    "night_start": "2026-11-27",
    "party": "Ukraine",
-   "revision": 3,
+   "revision": 6,
    "source_publisher": "NOS",
    "source_url": "https://nos.nl/artikel/2641366-rusland-claimt-neerhalen-meer-dan-1200-oekraiense-drones-deel-bij-moskou",
    "target_country": "RU"
