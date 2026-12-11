@@ -1,8 +1,8 @@
 # DroneLedger — source-traced drone incident dossiers
 
-Snapshot 2026-12-10: 859 published dossiers (194 editor-reviewed, 665 automatic).
+Snapshot 2026-12-11: 862 published dossiers (195 editor-reviewed, 667 automatic).
 Archive: https://droneincidents.com · methodology: https://droneincidents.com/methodology/
-Release: 20261210T045644216846-ded80e; generated: 2026-12-10T04:56:27+00:00. Package SHA-256 hashes: MANIFEST.json.
+Release: 20261211T051149691241-205bfd; generated: 2026-12-11T05:11:15+00:00. Package SHA-256 hashes: MANIFEST.json.
 
 ## Unit, coverage and language
 One row is a dossier, not one drone, sortie, attack, casualty or independently verified event.
