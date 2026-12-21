@@ -1,14 +1,14 @@
 {
-  "release": "20261220T052632478495-7bd25f",
-  "generated": "2026-12-20T05:26:07+00:00",
-  "snapshot": "2026-12-20",
+  "release": "20261221T042235399943-36c30f",
+  "generated": "2026-12-21T04:22:28+00:00",
+  "snapshot": "2026-12-21",
   "sha256": {
     "overnight-drone-waves.csv": "ff11d026e3d34fddcc1b5277171267960732f42db6eaab23c7d87ae4a809ad5d",
     "waves.json": "769004865b96de1bf18d259c6db481c42ed18de8d11712badd629876ecbfefa0",
-    "incidents.csv": "b298eadd4b4a240edea007b0da3ecc6b617fe5c703354521996ada0cc266a7da",
-    "incidents.json": "82cb0f9750f006b8bad94be61424f3ed1768f5b1c39e33eefc9a4e3a72fd72b3",
-    "README.md": "8d407e6ca909d2692e1df60871603279311ac00a217548ce7fe4216ca81ea485",
+    "incidents.csv": "5b42d7dda0fe5a1368b16a9e126ba3fe2662635c6755bb0664b0b1460d4e8052",
+    "incidents.json": "46a33a0d6aac75151da8e094edb1f3a71a3723e38a9147cf2d59f3b37189810a",
+    "README.md": "980301b697e7a1611bb97ffc3195dd70d08f744e155b0eb93d2fb4789e4699b7",
     "DATA_DICTIONARY.md": "79fd20358787f04ecb4900bec44cd7b7ba4c0c7c56bbda106174a559d4e1e081",
-    "CITATION.cff": "1972c2e3439a524e937c8736171bf3a8ae13867d1fe441caa6b6a4a8b2847401"
+    "CITATION.cff": "fa5b3892665f19da0b541153867510514c4c866734e8943d55a4eaeaa41aa9bc"
   }
 }
