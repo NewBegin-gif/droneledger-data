@@ -1,12 +1,12 @@
 # DroneLedger — source-traced drone incident dossiers
 
-Snapshot 2026-12-29: 1061 published dossiers (212 editor-reviewed, 849 automatic).
+Snapshot 2026-12-30: 1074 published dossiers (212 editor-reviewed, 862 automatic).
 Archive: https://droneincidents.com · methodology: https://droneincidents.com/methodology/
-Release: 20261229T042622076306-ecfdfa; generated: 2026-12-29T04:25:48+00:00. Package SHA-256 hashes: MANIFEST.json.
+Release: 20261230T034641998335-d9629c; generated: 2026-12-30T03:46:08+00:00. Package SHA-256 hashes: MANIFEST.json.
 
 ## Unit, coverage and language
 One row is a dossier, not one drone, sortie, attack, casualty or independently verified event.
-The retained dossier dates range from 2015-06-28 to 2026-12-28. This is observed snapshot coverage,
+The retained dossier dates range from 2015-06-28 to 2026-12-29. This is observed snapshot coverage,
 not the start of comprehensive monitoring. Backfilled and source-date records may be included.
 A weekly archive can lag the website; later versions may correct, merge or withdraw dossiers.
 The archive is selective, worldwide in scope, with uneven media/source/language coverage.
